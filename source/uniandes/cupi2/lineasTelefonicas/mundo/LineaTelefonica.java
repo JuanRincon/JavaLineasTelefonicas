@@ -32,6 +32,11 @@ public class LineaTelefonica
      * Número de minutos consumidos
      */
     private int numeroMinutos;
+    
+    /**
+     * Número de minutos consumidos a celular
+     */
+    private int numeroMinutosCelular;
 
     /**
      * Costo total de las llamadas
@@ -52,6 +57,7 @@ public class LineaTelefonica
         //Inicializa los valores
         numeroLlamadas = 0;
         numeroMinutos = 0;
+        numeroMinutosCelular = 0;
         costoLlamadas = 0;
     }
 
@@ -62,6 +68,7 @@ public class LineaTelefonica
     {
         numeroLlamadas = 0;
         numeroMinutos = 0;
+        numeroMinutosCelular = 0;
         costoLlamadas = 0;
     }
 
@@ -91,6 +98,11 @@ public class LineaTelefonica
     {
         return numeroMinutos;
     }
+    
+    public int darNumeroMinutosCelular( )
+    {
+        return numeroMinutosCelular;
+    }
 
     /**
      * Agrega una llamada local a la línea telefónica <br>
@@ -105,6 +117,9 @@ public class LineaTelefonica
         //
         //Suma los minutos consumidos
         numeroMinutos = numeroMinutos + minutos;
+        //
+        //Suma los minutos consumidos celular
+        numeroMinutosCelular += minutos;
         //
         //Suma el costo (costo por minuto: 35 pesos)
         costoLlamadas = costoLlamadas + ( minutos * 35 );
